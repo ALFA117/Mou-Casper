@@ -24,41 +24,14 @@ export const dictionary = {
     "hero.headlinePre": "AI underwriters that",
     "hero.headlineEmphasis": "bleed",
     "hero.headlinePost": "when they're wrong.",
+    "hero.subcopyPre":
+      "Two AI agents underwrite the same demo invoice batch — each buys risk data over x402, quotes it with an LLM (Gemini), and stakes its own testnet CSPR behind the call. When the batch defaults, whichever agent underpriced the risk gets",
+    "hero.subcopyEmphasis": "slashed on-chain",
+    "hero.subcopyPost":
+      "— part of its stake seized and its reputation cut, in public. Every transaction below is a real Casper Testnet transaction you can verify on CSPR.live; the invoice batch, its risk data and the loss amount are demo inputs.",
     "hero.badge.x402": "x402 micropayments",
     "hero.badge.gemini": "Gemini 2.5 Flash",
     "hero.badge.casper": "Casper Testnet",
-    "hero.eyebrow": "Casper Agentic Buildathon 2026",
-    "hero.lede":
-      "Two AI agents price the same demo invoice batch and back each quote with their own testnet CSPR. Misprice the risk and the contract slashes the stake.",
-    "hero.disclosure":
-      "Every transaction on this page is real and verifiable on CSPR.live (Casper Testnet). The invoice batch, its risk data and the loss amount are demo inputs.",
-    "hero.ctaOutcome": "See the slash",
-    "hero.ctaLedger": "On-chain ledger",
-    "nav.underwriters": "Underwriters",
-    "nav.vault": "Tranches",
-    "nav.default": "Default",
-    "nav.ledger": "Ledger",
-    "nav.local": "Run locally",
-    "nav.label": "Sections",
-    "nav.skip": "Skip to content",
-    "position.title": "Live position",
-    "position.source": "Read from Casper Testnet",
-    "position.stakeOf": "{{wallet}} stake",
-    "position.lastOutcome": "Last outcome",
-    "position.outcomeValue": "underwriter_B slashed −{{pct}}",
-    "position.outcomeDate": "Run of {{date}}",
-    "position.noOutcome": "No default marked yet",
-    "position.unavailable": "RPC unavailable",
-    "step.asset": "Asset",
-    "step.underwriters": "Underwriters",
-    "step.vault": "Tranches",
-    "step.default": "Default",
-    "underwriter.rationale": "Model rationale",
-    "underwriter.rating": "Rating",
-    "climax.lossLabel": "Loss marked (demo input)",
-    "underwriter.quoteTerms": "Quote",
-    "vault.capitalStack": "Capital stack · losses reach junior first, then senior",
-    "vault.holdingsTitle": "Investor holdings (live)",
     "tooltip.whatIs": "What is {{term}}",
     "tooltip.x402":
       "x402 is an HTTP-native payment protocol: an agent pays a tiny amount of crypto per API call to unlock a paid response — no accounts, no invoices, just a 402 Payment Required handled automatically.",
@@ -92,7 +65,7 @@ export const dictionary = {
     "underwriter.feedPd": "Feed PD",
     "underwriter.marketSpread": "Market spread",
     "underwriter.noRunsYet": "Run this agent to see it quote live.",
-    "underwriter.stakeLabel": "Stake (live)",
+    "underwriter.stakeLabel": "Stake in UnderwriterStake (live)",
     "underwriter.stakeTooltip":
       "CSPR this agent locked in the UnderwriterStake contract as collateral behind its own risk call. It only gets this back if the asset performs — if it defaults and this agent mispriced it, slashing seizes part of it.",
     "underwriter.reputationLabel": "Reputation (live)",
@@ -123,7 +96,7 @@ export const dictionary = {
     "vault.seniorInputLabel": "Senior amount in CSPR",
     "vault.juniorInputLabel": "Junior amount in CSPR",
 
-    "climax.title": "Default and slashing",
+    "climax.title": "The climax — Default and slashing",
     "climax.description":
       "mark_default → waterfall → slash on whichever underwriter underpriced the risk → penalize/reward in Reputation. Each step is a real testnet transaction.",
     "climax.slashingTooltip":
@@ -133,8 +106,8 @@ export const dictionary = {
     "climax.resultHeading": "underwriter_B underpriced the risk — slashed",
     "climax.slashDetail": "of its stake, seized after the default",
     "climax.runContext": "Run of {{date}} · B had quoted {{spread}} against a {{market}} market spread",
-    "climax.reputationB": "Reputation, underwriter B",
-    "climax.reputationA": "Reputation, underwriter A",
+    "climax.reputationB": "reputation (B)",
+    "climax.reputationA": "reputation (A)",
     "climax.lossMarked": "loss marked: {{amount}}",
     "climax.emptyState":
       "Run both underwriters for this asset before marking the default (the slash is calculated from B's real quoted spread).",
@@ -170,9 +143,6 @@ export const dictionary = {
 
     "footer.disclaimer":
       "Stakes, reputation and tranche balances are read live from Casper Testnet; the feed comes from agents/run-log.json, where every entry is a transaction already confirmed on testnet. The invoice batch, its risk data and the loss amount are demo inputs, and testnet CSPR has no real value.",
-    "readOnly.inline": "Disabled on this read-only deploy. Run the project locally to sign transactions.",
-    "feed.showAll": "Show all {{n}} entries",
-    "feed.showLess": "Show fewer",
     "readOnly.tooltip":
       "Run locally to enable actions — this Vercel deploy is read-only (it can't sign transactions or run agents).",
 
@@ -245,41 +215,14 @@ export const dictionary = {
     "hero.headlinePre": "Los underwriters de IA que",
     "hero.headlineEmphasis": "sangran",
     "hero.headlinePost": "cuando se equivocan.",
+    "hero.subcopyPre":
+      "Dos agentes de IA cotizan el mismo lote de facturas de demostración — cada uno compra datos de riesgo vía x402, cotiza con un LLM (Gemini) y apuesta su propio CSPR de testnet detrás de su decisión. Cuando el lote cae en impago, el agente que sub-cotizó el riesgo recibe un",
+    "hero.subcopyEmphasis": "slash on-chain",
+    "hero.subcopyPost":
+      "— pierde parte de su stake y de su reputación, a la vista de todos. Cada transacción de abajo es real en Casper Testnet y se puede verificar en CSPR.live; el lote de facturas, sus datos de riesgo y el monto de la pérdida son datos de demostración.",
     "hero.badge.x402": "Micropagos x402",
     "hero.badge.gemini": "Gemini 2.5 Flash",
     "hero.badge.casper": "Casper Testnet",
-    "hero.eyebrow": "Casper Agentic Buildathon 2026",
-    "hero.lede":
-      "Dos agentes de IA cotizan el mismo lote de facturas de demostración y respaldan su cotización con su propio CSPR de testnet. Si cotizan mal el riesgo, el contrato les recorta el stake.",
-    "hero.disclosure":
-      "Cada transacción de esta página es real y verificable en CSPR.live (Casper Testnet). El lote de facturas, sus datos de riesgo y el monto de la pérdida son datos de demostración.",
-    "hero.ctaOutcome": "Ver el slash",
-    "hero.ctaLedger": "Registro on-chain",
-    "nav.underwriters": "Underwriters",
-    "nav.vault": "Tramos",
-    "nav.default": "Default",
-    "nav.ledger": "Registro",
-    "nav.local": "Correr local",
-    "nav.label": "Secciones",
-    "nav.skip": "Saltar al contenido",
-    "position.title": "Posición en vivo",
-    "position.source": "Leída de Casper Testnet",
-    "position.stakeOf": "Stake de {{wallet}}",
-    "position.lastOutcome": "Último resultado",
-    "position.outcomeValue": "slash a underwriter_B: −{{pct}}",
-    "position.outcomeDate": "Corrida del {{date}}",
-    "position.noOutcome": "Todavía no se marca un default",
-    "position.unavailable": "RPC no disponible",
-    "step.asset": "Activo",
-    "step.underwriters": "Underwriters",
-    "step.vault": "Tramos",
-    "step.default": "Default",
-    "underwriter.rationale": "Razonamiento del modelo",
-    "underwriter.rating": "Calificación",
-    "climax.lossLabel": "Pérdida marcada (dato de demo)",
-    "underwriter.quoteTerms": "Cotización",
-    "vault.capitalStack": "Estructura de capital · las pérdidas llegan primero al junior y luego al senior",
-    "vault.holdingsTitle": "Tenencias del investor (en vivo)",
     "tooltip.whatIs": "Qué es {{term}}",
     "tooltip.x402":
       "x402 es un protocolo de pago nativo de HTTP: un agente paga una pequeña cantidad de cripto por cada llamada a una API para desbloquear una respuesta paga — sin cuentas, sin facturas, solo un 402 Payment Required manejado automáticamente.",
@@ -313,7 +256,7 @@ export const dictionary = {
     "underwriter.feedPd": "PD del feed",
     "underwriter.marketSpread": "Spread del mercado",
     "underwriter.noRunsYet": "Corre este agente para verlo cotizar en vivo.",
-    "underwriter.stakeLabel": "Stake (en vivo)",
+    "underwriter.stakeLabel": "Stake en UnderwriterStake (en vivo)",
     "underwriter.stakeTooltip":
       "CSPR que este agente bloqueó en el contrato UnderwriterStake como colateral detrás de su propia cotización de riesgo. Solo lo recupera si el activo se comporta bien — si cae en default y este agente se equivocó, el slashing le confisca una parte.",
     "underwriter.reputationLabel": "Reputación (en vivo)",
@@ -344,18 +287,18 @@ export const dictionary = {
     "vault.seniorInputLabel": "Monto senior en CSPR",
     "vault.juniorInputLabel": "Monto junior en CSPR",
 
-    "climax.title": "Default y slashing",
+    "climax.title": "El clímax — Default y slashing",
     "climax.description":
       "mark_default → waterfall → slash al underwriter que sub-cotizó el riesgo → penalize/reward en Reputation. Cada paso es una transacción real en testnet.",
     "climax.slashingTooltip":
       "Slashing significa que el protocolo mismo confisca parte del CSPR stakeado de un underwriter como penalidad — nadie decide esto, es una regla del smart contract que se dispara automáticamente cuando una verificación on-chain prueba que el agente se equivocó con el riesgo.",
     "climax.lossInputLabel": "Monto de pérdida en CSPR",
-    "climax.markDefault": "Marcar default (~{{cost}} CSPR)",
+    "climax.markDefault": "Marcar impago (~{{cost}} CSPR)",
     "climax.resultHeading": "underwriter_B sub-cotizó el riesgo — penalizado",
-    "climax.slashDetail": "de su stake, confiscado tras el default",
+    "climax.slashDetail": "de su stake, confiscado tras el impago",
     "climax.runContext": "Corrida del {{date}} · B había cotizado {{spread}} frente a un spread de mercado de {{market}}",
-    "climax.reputationB": "Reputación, underwriter B",
-    "climax.reputationA": "Reputación, underwriter A",
+    "climax.reputationB": "reputación (B)",
+    "climax.reputationA": "reputación (A)",
     "climax.lossMarked": "pérdida marcada: {{amount}}",
     "climax.emptyState":
       "Corre ambos underwriters para este activo antes de marcar el default (el slash se calcula del spread real que cotizó B).",
@@ -391,9 +334,6 @@ export const dictionary = {
 
     "footer.disclaimer":
       "El stake, la reputación y los saldos de los tramos se leen en vivo de Casper Testnet; el feed sale de agents/run-log.json, donde cada entrada es una transacción ya confirmada en testnet. El lote de facturas, sus datos de riesgo y el monto de la pérdida son datos de demostración, y el CSPR de testnet no tiene valor real.",
-    "readOnly.inline": "Desactivado en este deploy de solo lectura. Corre el proyecto en local para firmar transacciones.",
-    "feed.showAll": "Ver las {{n}} entradas",
-    "feed.showLess": "Ver menos",
     "readOnly.tooltip":
       "Corre localmente para acciones — este deploy en Vercel es solo lectura (no puede firmar transacciones ni correr agentes).",
     "header.liveDemoBanner": "Ver la demo interactiva en vivo",
