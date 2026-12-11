@@ -38,7 +38,8 @@ for (const url of urls) {
     const stake = await readStat(page, /on-chain events logged|eventos on-chain registrados/i);
     const events = await readStat(page, /on-chain events logged|eventos on-chain registrados/i);
     const totalStakeCard = await readStat(page, /total stake|stake total/i);
-    const reputationCard = await readStat(page, /avg\.? reputation|reputaci[oó]n promedio/i);
+    // La etiqueta es "Average reputation" desde 98576b3 (antes "Avg. reputation").
+    const reputationCard = await readStat(page, /av(?:g\.?|erage) reputation|reputaci[oó]n promedio/i);
     const lastReadCard = await readStat(page, /last read|última lectura|ultima lectura/i);
 
     console.log("Total stake:", totalStakeCard);
@@ -56,8 +57,10 @@ for (const url of urls) {
     const stakeNumberMatch = totalStakeCard?.match(/([\d.]+)\s*CSPR/);
     const stakeValue = stakeNumberMatch ? Number(stakeNumberMatch[1]) : 0;
     const lastReadIsReal = lastReadCard && !lastReadCard.includes("—");
+    // Si la lectura on-chain falla, el tile muestra "—/1000" en vez de un numero.
+    const reputationIsReal = Boolean(reputationCard && /\d+\s*\/\s*1000/.test(reputationCard));
 
-    const ok = eventsCount > 0 && stakeValue > 0 && lastReadIsReal;
+    const ok = eventsCount > 0 && stakeValue > 0 && lastReadIsReal && reputationIsReal;
 
     console.log(ok ? "OK: datos reales (no ceros)." : "FALLO: se ven ceros / placeholders.");
     if (!ok) anyFailed = true;
