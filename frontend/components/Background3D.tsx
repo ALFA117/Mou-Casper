@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useMemo, useRef, useState, useEffect } from "react";
 import * as THREE from "three";
 import type { BackgroundEvent } from "@/lib/types";
@@ -55,6 +55,9 @@ function useCanRender3D() {
       const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
       const weakHardware = typeof navigator !== "undefined" && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 2;
       setCanRender(!!gl && !weakHardware);
+      // El contexto de prueba se libera enseguida: el navegador limita cuantos
+      // contextos WebGL vivos puede haber y este no se vuelve a usar.
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
     } catch {
       setCanRender(false);
     }
@@ -94,6 +97,20 @@ function NetworkField({ event, reducedMotion }: { event: BackgroundEvent | null;
   const nodePulsesRef = useRef<NodePulse[]>([]);
   const linkPulsesRef = useRef<LinkPulse[]>([]);
   const pulseIdRef = useRef(0);
+  const invalidate = useThree(state => state.invalidate);
+  const reducedMotionRef = useRef(reducedMotion);
+  useEffect(() => {
+    reducedMotionRef.current = reducedMotion;
+  }, [reducedMotion]);
+  const redrawTimersRef = useRef<Set<number>>(new Set());
+
+  useEffect(() => {
+    const timers = redrawTimersRef.current;
+    return () => {
+      timers.forEach(id => window.clearTimeout(id));
+      timers.clear();
+    };
+  }, []);
 
   const { positions, edgePositions, colors, nodePositions } = useMemo(() => {
     const pts: THREE.Vector3[] = [];
@@ -179,7 +196,21 @@ function NetworkField({ event, reducedMotion }: { event: BackgroundEvent | null;
       const idx = nodeIndexForWallet(event.wallet ?? "investor");
       nodePulsesRef.current.push({ id, nodeIndex: idx, color: TONE_COLOR[event.tone], createdAt: now, duration: 1100 });
     }
-  }, [event]);
+
+    // Con movimiento reducido el Canvas solo dibuja cuando se le pide: un
+    // cuadro al llegar el evento, otro cuando ya empezaron todos los pulsos y
+    // otro cuando ya terminaron (el pulso mas largo dura ~1.6 s).
+    if (reducedMotionRef.current) {
+      invalidate();
+      for (const delay of [600, 1700]) {
+        const timer = window.setTimeout(() => {
+          redrawTimersRef.current.delete(timer);
+          invalidate();
+        }, delay);
+        redrawTimersRef.current.add(timer);
+      }
+    }
+  }, [event, invalidate]);
 
   useFrame((_, delta) => {
     if (groupRef.current && !reducedMotion) {
@@ -350,6 +381,9 @@ export function Background3D({ event }: { event?: BackgroundEvent | null }) {
       />
       {canRender3D && (
         <Canvas
+          // Con movimiento reducido no hay animacion continua: se dibuja un
+          // cuadro fijo y solo se redibuja cuando llega un evento real.
+          frameloop={reducedMotion ? "demand" : "always"}
           dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: true }}
           camera={{ position: [0, 0.4, 6], fov: 50 }}

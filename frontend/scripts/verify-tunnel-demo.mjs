@@ -45,11 +45,15 @@ await page
 await page.waitForTimeout(2000);
 
 console.log("Buscando toast de exito con hash clickeable...");
-const toastLabel = page.locator("text=/Investor bought the senior tranche|Investor compró tramo senior/").first();
+// El titulo del toast es neutral ("Buy senior" / "Comprar senior", igual que
+// en verify-toast-messages.mjs); el exito se confirma por el detalle SUCCESS.
+const toastLabel = page.locator("text=/^Buy senior$|^Comprar senior$/").first();
 await toastLabel.waitFor({ timeout: 20000 });
 const toastCard = toastLabel.locator("..");
 const toastText = await toastCard.innerText();
 console.log("Toast:", toastText.replace(/\n/g, " | "));
+const toastSaysSuccess = /SUCCESS/.test(toastText);
+console.log("Toast de EXITO (SUCCESS):", toastSaysSuccess ? "si" : "NO");
 
 const txLink = toastCard.locator("a[href*='cspr.live/deploy/']").first();
 const hasTxLink = await txLink.count();
@@ -65,11 +69,11 @@ console.log("Screenshot guardado en scripts/tunnel-demo-evidence.png");
 
 console.log("Errores de consola:", consoleErrors.length ? consoleErrors : "ninguno");
 
-const ok = Boolean(txHref) && eventsAfter !== eventsBefore;
+const ok = toastSaysSuccess && Boolean(txHref) && eventsAfter !== eventsBefore;
 await browser.close();
 
 if (!ok) {
-  console.error("FALLO: falta el link de hash en el toast, o el contador no se auto-refrescó en pantalla.");
+  console.error("FALLO: el toast no dice SUCCESS, falta el link de hash en el toast, o el contador no se auto-refrescó en pantalla.");
   process.exit(1);
 }
 console.log("OK: flujo publico verificado end-to-end (click real + toast con hash correcto + auto-refresh en UI).");

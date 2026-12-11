@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict';
-import { callGeminiWithRetry } from './underwriter-agent.mjs';
+
+// fetch esta mockeado en todos los escenarios, asi que la llave nunca sale de
+// este proceso: si no hay una configurada, basta un marcador falso para pasar
+// la validacion de underwriter-agent.mjs. Se pone ANTES de importar el modulo
+// (lee la variable al cargar) y dotenv no la pisa, asi el test nunca toca la
+// llave real del .env.
+if (!process.env.GEMINI_API_KEY) process.env.GEMINI_API_KEY = 'placeholder-solo-para-tests';
+const { callGeminiWithRetry } = await import('./underwriter-agent.mjs');
 
 /**
  * Prueba el blindaje contra el 503 "high demand" de Gemini que tumbo una
