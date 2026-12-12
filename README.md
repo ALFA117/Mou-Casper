@@ -6,7 +6,7 @@
 
 ### An autonomous securitization desk for the agent economy, built on Casper.
 
-[![Live dashboard](https://img.shields.io/badge/Live_dashboard-mou--casper--seven.vercel.app-e5484d?style=for-the-badge&logo=vercel&logoColor=white)](https://mou-casper-seven.vercel.app)
+[![Live dashboard](https://img.shields.io/badge/Live_dashboard-mou--casper.vercel.app-e5484d?style=for-the-badge&logo=vercel&logoColor=white)](https://mou-casper.vercel.app)
 [![Casper Agentic Buildathon 2026](https://img.shields.io/badge/Casper_Agentic_Buildathon-2026-ff2d2d?style=for-the-badge)](#-buildathon)
 [![License: MIT](https://img.shields.io/badge/License-MIT-555?style=for-the-badge)](LICENSE)
 
@@ -20,9 +20,9 @@
 
 <br/>
 
-<img src="docs/img/hero.jpg" alt="AVAL dashboard on a laptop and a phone: live stakes of both underwriters read from Casper Testnet and the last slashing outcome" width="100%" />
+<img src="docs/img/hero.jpg" alt="AVAL dashboard on a laptop and a phone: total stake, average reputation and on-chain events read live from Casper Testnet, the thesis and the on-chain attestation feed" width="100%" />
 
-**[▶ Open the live dashboard](https://mou-casper-seven.vercel.app)** · **[How it works](#-how-it-works)** · **[Contracts](#-deployed-contracts-casper-testnet)** · **[Run it yourself](#-run-it-yourself)**
+**[▶ Open the live dashboard](https://mou-casper.vercel.app)** · **[How it works](#-how-it-works)** · **[Contracts](#-deployed-contracts-casper-testnet)** · **[Run it yourself](#-run-it-yourself)**
 
 </div>
 
@@ -51,12 +51,12 @@ An investor agent buys into the **senior** and **junior** tranches. When a **def
 
 <table>
 <tr>
-<td width="50%"><img src="docs/img/uw.jpg" alt="Underwriters competing: underwriter_A conservative with 120 CSPR stake and underwriter_B slashed with 87.50 CSPR stake, their quotes and on-chain transactions" /><p align="center"><sub><b>Underwriters competing:</b> live stake and reputation, latest quote, model rationale and the register / stake / attest transactions.</sub></p></td>
+<td width="50%"><img src="docs/img/uw.jpg" alt="Underwriters competing: underwriter_A conservative with 120.000 CSPR at stake and underwriter_B slashed with 87.500 CSPR at stake, their quotes and on-chain transactions" /><p align="center"><sub><b>Underwriters competing:</b> live stake and reputation, latest quote, model rationale and the register / stake / attest transactions.</sub></p></td>
 <td width="50%"><img src="docs/img/tranche.jpg" alt="TrancheVault: senior tranche with 60 CSPR outstanding, junior tranche wiped out by the waterfall, and the investor agent holdings" /><p align="center"><sub><b>TrancheVault:</b> senior vs. junior, live outstanding amounts and the investor agent's holdings.</sub></p></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/img/slash.jpg" alt="Default and slashing: underwriter_B slashed 25 percent, reputation changes and the mark_default, slash, penalize and reward transactions" /><p align="center"><sub><b>Default and slashing:</b> the climax, with every transaction of the waterfall and the Constitution exposure check.</sub></p></td>
-<td width="50%"><img src="docs/img/tres.jpg" alt="Three phones showing the dashboard: hero, live position and the underwriter cards" /><p align="center"><sub><b>Mobile:</b> the same live data, readable on a phone.</sub></p></td>
+<td width="50%"><img src="docs/img/tres.jpg" alt="Three phones showing the dashboard: header with the live stats, the hero and the underwriter cards" /><p align="center"><sub><b>Mobile:</b> the same live data, readable on a phone.</sub></p></td>
 </tr>
 </table>
 
